@@ -1,0 +1,13 @@
+{
+  "name": "bloglist-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full Stack Open part 5: end-to-end tests for the blog list",
+  "scripts": {
+    "test": "playwright test",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
