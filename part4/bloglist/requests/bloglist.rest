@@ -1,0 +1,54 @@
+@base = http://localhost:3003
+
+POST {{base}}/api/users
+Content-Type: application/json
+
+{
+  "username": "mluukkai",
+  "name": "Matti Luukkainen",
+  "password": "salainen"
+}
+
+###
+GET {{base}}/api/users
+
+###
+# @name login
+POST {{base}}/api/login
+Content-Type: application/json
+
+{
+  "username": "mluukkai",
+  "password": "salainen"
+}
+
+###
+GET {{base}}/api/blogs
+
+###
+# @name create
+POST {{base}}/api/blogs
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "title": "React patterns",
+  "author": "Michael Chan",
+  "url": "https://reactpatterns.com/"
+}
+
+###
+PUT {{base}}/api/blogs/{{create.response.body.id}}
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "title": "React patterns",
+  "author": "Michael Chan",
+  "url": "https://reactpatterns.com/",
+  "likes": 7
+}
+
+###
+DELETE {{base}}/api/blogs/{{create.response.body.id}}
+Authorization: Bearer {{login.response.body.token}}
