@@ -1,0 +1,40 @@
+@base = http://localhost:3001
+
+GET {{base}}/info
+
+###
+GET {{base}}/api/persons
+
+###
+# @name create
+POST {{base}}/api/persons
+Content-Type: application/json
+
+{
+  "name": "Arto Vihavainen",
+  "number": "045-1232456"
+}
+
+###
+GET {{base}}/api/persons/{{create.response.body.id}}
+
+###
+PUT {{base}}/api/persons/{{create.response.body.id}}
+Content-Type: application/json
+
+{
+  "number": "040-1234567"
+}
+
+###
+# invalid number: 400
+POST {{base}}/api/persons
+Content-Type: application/json
+
+{
+  "name": "Anna",
+  "number": "1-22334455"
+}
+
+###
+DELETE {{base}}/api/persons/{{create.response.body.id}}
