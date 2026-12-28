@@ -20,7 +20,10 @@ later in the 24 series, or 26 and later is needed.
 `part5/bloglist-e2e` starts `part4/bloglist` and `part5/bloglist-frontend` by itself, so those two
 need `npm install` as well, and `part4/bloglist` needs its settings and database (see below).
 
-**Phonebook live application (part 3):** not deployed yet (add the URL here)
+**Phonebook live application (part 3):** https://fullstackopen-phonebook-dfra.onrender.com
+
+The free plan sleeps when idle, so the first request can take
+about a minute.
 
 ## Settings
 

@@ -3,7 +3,10 @@
 Full Stack Open, part 3. The backend also serves the production build of the
 [phonebook frontend](../../part2/phonebook) from `dist`.
 
-**Live application:** not deployed yet (add the URL here)
+**Live application:** https://fullstackopen-phonebook-dfra.onrender.com
+
+The free plan sleeps when idle, so the first request can take
+about a minute.
 
 ## Run locally
 
@@ -30,4 +33,5 @@ node mongo.js <password> "Arto Vihavainen" 045-1232456   # add an entry
 1. Create a Web Service from the GitHub repository, with this directory as the root directory.
 2. Build command: `npm install`. Start command: `npm start`.
 3. Add the environment variable `MONGODB_URI` with the Atlas connection string.
-4. In Atlas, allow network access from Render.
+4. In Atlas, under Network Access, add the outbound addresses that Render shows for the service under
+   **Connect**. Then deploy again, so that the application reconnects.
